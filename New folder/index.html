@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasir — Sistem POS &amp; Inventaris Retail</title>
+  <link rel="icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- tag lain di head tetap biarkan seperti semula -->
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar (#0F1419) -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-brand">
+       <img src="images/logo.png" alt="Logo toko" width="40" height="40">
+        <div class="brand-text">
+          <div id="sidebar-store-name" class="brand-name">Toko Sembako Maju</div>
+          <div class="brand-sub">Point of Sale</div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="Tutup menu"></button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav">
+        <!-- Populated by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="open-katalog-btn" class="sidebar-action-btn" type="button">
+          <span class="nav-icon" id="katalog-btn-icon"></span>
+          <span class="nav-label">Katalog Pelanggan</span>
+        </button>
+        <div class="sidebar-status-row">
+          <span id="sync-status-dot" class="sync-dot"></span>
+          <span id="sync-status-label" class="sync-label">Mode Demo Lokal</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Top Header (compact, mobile menu + contextual bar) -->
+      <header id="topbar" class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Buka menu"></button>
+          <div class="topbar-title-group">
+            <h1 id="page-title" class="page-title">Kasir</h1>
+            <span id="page-subtitle" class="page-subtitle"></span>
+          </div>
+        </div>
+        <div id="topbar-actions" class="topbar-actions"></div>
+      </header>
+
+      <!-- Active Page View -->
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Public Catalog Fullscreen Container (toggled when viewing Katalog Pelanggan) -->
+  <div id="katalog-shell" class="katalog-shell hidden"></div>
+
+  <!-- Slide-over Drawer -->
+  <div id="drawer-overlay" class="drawer-overlay hidden" role="dialog" aria-modal="true">
+    <div id="drawer-panel" class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="drawer-title" class="drawer-title">Detail</h2>
+        <button id="drawer-close-btn" class="icon-btn" type="button" aria-label="Tutup panel"></button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+      <div id="drawer-footer" class="drawer-footer hidden"></div>
+    </div>
+  </div>
+
+  <!-- Centered Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-dialog" class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Konfirmasi</h2>
+        <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Tutup dialog"></button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer hidden"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Print-only Receipt Area -->
+  <div id="print-receipt-root" class="print-receipt-root" aria-hidden="true"></div>
+
+  <!-- Scripts -->
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/pages/kasir.js"></script>
+  <script defer src="js/pages/produk.js"></script>
+  <script defer src="js/pages/stok.js"></script>
+  <script defer src="js/pages/openpo.js"></script>
+  <script defer src="js/pages/chat.js"></script>
+  <script defer src="js/pages/katalog.js"></script>
+  <script defer src="js/pages/riwayat.js"></script>
+  <script defer src="js/pages/laporan.js"></script>
+  <script defer src="js/pages/pengaturan.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
